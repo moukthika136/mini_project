@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Cloud Security — IDS{% endblock %}</title>
+    <meta name="description" content="AI-powered Intrusion Detection System for Cloud Networks. Random Forest classifier trained on NSL-KDD benchmark dataset.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="mainNav">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <svg class="nav-logo" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="18" height="18" rx="2" stroke="var(--accent)" stroke-width="1.5"/>
+                    <path d="M6 10L9 13L14 7" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="nav-wordmark">NXSEC</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="/predict" class="nav-link {% if active_page == 'predict' %}active{% endif %}">Predict</a></li>
+                <li><a href="/insights" class="nav-link {% if active_page == 'insights' %}active{% endif %}">Insights</a></li>
+                <li><a href="/history" class="nav-link {% if active_page == 'history' %}active{% endif %}">History</a></li>
+                <li><a href="/learn" class="nav-link {% if active_page == 'learn' %}active{% endif %}">Learn</a></li>
+                <li><a href="/about" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">NXSEC</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/predict">Predict</a>
+            <a href="/insights">Insights</a>
+            <a href="/learn">Learn</a>
+            <a href="/about">About</a>
+        </div>
+        <div class="footer-copy">&copy; 2025–26 Matrusri Engineering College &middot; Batch C-12</div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

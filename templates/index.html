@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}AI Cloud Security — Intrusion Detection System{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-grid">
+        <div class="hero-content">
+            <div class="hero-label">Intrusion Detection System / Random Forest</div>
+            <h1 class="hero-title">AI Cloud<br>Security</h1>
+            <p class="hero-subtitle">Network intrusion detection powered by machine learning. Trained on the NSL-KDD benchmark dataset to identify threats in real-time.</p>
+            
+            <div id="modelStatus" class="status-badge">
+                <span class="status-dot"></span>
+                <span class="status-text">Initializing...</span>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="/predict" class="btn btn-primary">Analyse Traffic</a>
+                <a href="/insights" class="btn btn-secondary">View Insights</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-wrapper">
+                <img src="{{ url_for('static', filename='images/hero_dashboard.png') }}" alt="AI Cloud Security Dashboard" class="hero-image">
+            </div>
+        </div>
+    </div>
+    <div class="hero-meta">
+        Intrusion Detection System &middot; NXSEC-24RF &middot; v2.0
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-counter">01 / Process</div>
+            <h2 class="section-title">How It Works</h2>
+            <div class="section-code">NXSEC-24RF // PIPELINE</div>
+        </div>
+        <div class="steps-list">
+            <div class="step-row">
+                <span class="step-number">01</span>
+                <div class="step-content">
+                    <div class="step-title">Load</div>
+                    <p class="step-desc">Upload your NSL-KDD format traffic file for analysis. Supports CSV and TXT formats with 41 network features.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <span class="step-number">02</span>
+                <div class="step-content">
+                    <div class="step-title">Process</div>
+                    <p class="step-desc">Categorical features are encoded and all values normalised. The preprocessing pipeline handles unseen labels gracefully.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <span class="step-number">03</span>
+                <div class="step-content">
+                    <div class="step-title">Detect</div>
+                    <p class="step-desc">Random Forest analyses each connection against learned patterns. Multi-class prediction identifies the specific attack family.</p>
+                </div>
+            </div>
+            <div class="step-row">
+                <span class="step-number">04</span>
+                <div class="step-content">
+                    <div class="step-title">Report</div>
+                    <p class="step-desc">Results presented with confidence scores, severity ratings, and interactive visualisations. Export as CSV for further analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Attack Categories -->
+<section class="section bg-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-counter">02 / Categories</div>
+            <h2 class="section-title">Attack Categories</h2>
+            <div class="section-code">NXSEC-24RF // CLASSIFICATION</div>
+        </div>
+        <div class="categories-list">
+            <div class="category-row">
+                <span class="category-name">Normal</span>
+                <span class="category-desc">Legitimate network traffic — no malicious activity detected</span>
+            </div>
+            <div class="category-row">
+                <span class="category-name">DoS</span>
+                <span class="category-desc">Denial of Service — flood and crash target services</span>
+            </div>
+            <div class="category-row">
+                <span class="category-name">Probe</span>
+                <span class="category-desc">Reconnaissance — network scanning and enumeration</span>
+            </div>
+            <div class="category-row">
+                <span class="category-name">R2L</span>
+                <span class="category-desc">Remote to Local — unauthorized access from remote machine</span>
+            </div>
+            <div class="category-row">
+                <span class="category-name">U2R</span>
+                <span class="category-desc">User to Root — privilege escalation attacks</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Model Info -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-counter">03 / Specifications</div>
+            <h2 class="section-title">Model Information</h2>
+            <div class="section-code">NXSEC-24RF // PARAMS</div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Algorithm</div>
+                <div class="info-value">Random Forest</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Dataset</div>
+                <div class="info-value">NSL-KDD</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Task</div>
+                <div class="info-value">Multi-class</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Accuracy</div>
+                <div class="info-value">77.88%</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Precision</div>
+                <div class="info-value">96.81%</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">ROC-AUC</div>
+                <div class="info-value">96.19%</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/api/status')
+        .then(res => res.json())
+        .then(data => {
+            const badge = document.getElementById('modelStatus');
+            if (data.ready) {
+                badge.innerHTML = '<span class="status-dot ready"></span><span class="status-text">Model Ready</span>';
+                badge.classList.add('ready');
+            } else {
+                badge.innerHTML = '<span class="status-dot error"></span><span class="status-text">Model Error</span>';
+                badge.classList.add('error');
+            }
+        });
+});
+</script>
+{% endblock %}

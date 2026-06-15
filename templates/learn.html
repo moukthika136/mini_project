@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Learn — AI Cloud Security IDS{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-counter">Knowledge Base</div>
+            <h2 class="section-title">How Does AI-Based IDS Work?</h2>
+            <div class="section-code">NXSEC-24RF // DOCUMENTATION</div>
+        </div>
+
+        <div class="card learn-card">
+            <h3>What is an Intrusion Detection System?</h3>
+            <p>
+                An Intrusion Detection System (IDS) monitors network traffic and automatically flags suspicious 
+                connections before they cause damage. Instead of relying on static rules, our system uses 
+                <strong>Artificial Intelligence</strong> to recognize attack patterns from historical data.
+            </p>
+            <p>
+                Think of it as a security guard who has seen thousands of attempted break-ins and learned 
+                to spot the warning signs, making split-second decisions about what is normal and what is suspicious.
+            </p>
+        </div>
+
+        <div class="card learn-card">
+            <h3>Why AI for Cloud Network Security?</h3>
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="comparison-title">Static Rules</div>
+                    <ul>
+                        <li>Fixed, manual rules</li>
+                        <li>Misses new attack variations</li>
+                        <li>No confidence scores</li>
+                        <li>Manual updates needed</li>
+                        <li>Doesn't learn from data</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <div class="comparison-title">AI-Powered (Ours)</div>
+                    <ul>
+                        <li>Learns from thousands of examples</li>
+                        <li>Generalizes to new attacks</li>
+                        <li>Provides confidence scores</li>
+                        <li>Trained once, works always</li>
+                        <li>Adapts to patterns in data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card learn-card">
+            <h3>What is the NSL-KDD Dataset?</h3>
+            <p>
+                NSL-KDD is a publicly available benchmark dataset from the University of New Brunswick. 
+                It contains <strong>thousands of recorded network connections</strong> — each already labelled 
+                as either <strong>Normal</strong> or a specific attack type.
+            </p>
+            <p>
+                Each connection is represented by <strong>41 features</strong> such as:
+            </p>
+            <div class="card" style="margin-top: 16px; padding: 20px;">
+                <p><strong>Network Features:</strong> source bytes, destination bytes, duration, protocol type, service</p>
+                <p><strong>Basic Features:</strong> number of failed logins, logged in status, root shell attempts</p>
+                <p><strong>Traffic Features:</strong> connection error rates, same service rate, host connection count</p>
+            </div>
+            <p style="margin-top: 16px;">
+                We train our AI on this data so it learns what attacks look like and can predict new traffic accurately.
+            </p>
+        </div>
+
+        <div class="card learn-card">
+            <h3>How Does Random Forest Work?</h3>
+            <p>Random Forest is an ensemble method that works like a jury making decisions:</p>
+            
+            <div class="forest-visualization">
+                <div class="forest-row">
+                    <div class="forest-tree">
+                        <div class="tree-label">Tree 1</div>
+                    </div>
+                    <div class="forest-tree">
+                        <div class="tree-label">Tree 2</div>
+                    </div>
+                    <div class="forest-tree">
+                        <div class="tree-label">Tree 3</div>
+                    </div>
+                    <div style="text-align: center; font-size: 1.5em; color: #444;">...</div>
+                    <div class="forest-tree">
+                        <div class="tree-label">Tree 100</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 24px; font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 0.1em;">
+                    Each tree votes: Attack or Normal?
+                </div>
+                <div style="text-align: center; margin-top: 16px; padding: 16px; border: 1px solid var(--border); background: var(--bg);">
+                    <strong>Majority Vote = Final Decision</strong>
+                </div>
+            </div>
+            
+            <p style="margin-top: 24px;">
+                We train 100 independent decision trees on random subsets of the data. Each tree makes a prediction, 
+                and the final decision is based on a <strong>majority vote</strong>. This ensemble approach is robust 
+                and handles complex patterns better than a single tree.
+            </p>
+        </div>
+
+        <div class="card learn-card">
+            <h3>Tool Comparison</h3>
+            <div class="table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>CloudSploit</th>
+                            <th>Prowler</th>
+                            <th>ScoutSuite</th>
+                            <th>Our IDS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Real-time Detection</strong></td>
+                            <td>Compliance checks</td>
+                            <td>Compliance checks</td>
+                            <td>Compliance checks</td>
+                            <td><strong>Real-time network analysis</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI-Powered</strong></td>
+                            <td>Rule-based</td>
+                            <td>Rule-based</td>
+                            <td>Rule-based</td>
+                            <td><strong>Machine learning</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visual Dashboard</strong></td>
+                            <td>Limited</td>
+                            <td>Limited</td>
+                            <td>Limited</td>
+                            <td><strong>Interactive charts</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Network Attack Detection</strong></td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td><strong>DoS, Probe, R2L, U2R</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Confidence Scores</strong></td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td><strong>Per-prediction</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>NSL-KDD Trained</strong></td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td><strong>Yes</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card learn-card">
+            <h3>Attack Types Explained</h3>
+            <div class="attacks-grid">
+                <div class="attack-item">
+                    <div class="attack-name">DoS (Denial of Service)</div>
+                    <p>Attacker overwhelms a service with traffic to make it unavailable. Examples: SYN flood, UDP flood, Smurf attacks.</p>
+                </div>
+                <div class="attack-item">
+                    <div class="attack-name">Probe (Reconnaissance)</div>
+                    <p>Attacker scans the network to find open ports and services. Examples: Port scanning (Nmap), IP sweep.</p>
+                </div>
+                <div class="attack-item">
+                    <div class="attack-name">R2L (Remote to Local)</div>
+                    <p>Attacker tries to gain local access from a remote machine. Examples: Password guessing, FTP brute force.</p>
+                </div>
+                <div class="attack-item">
+                    <div class="attack-name">U2R (User to Root)</div>
+                    <p>Attacker exploits vulnerabilities to gain root/admin privileges. Examples: Buffer overflow, privilege escalation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

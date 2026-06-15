@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Insights — AI Cloud Security IDS{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-counter">Performance</div>
+            <h2 class="section-title">Model Performance</h2>
+            <div class="section-code">NXSEC-24RF // METRICS</div>
+        </div>
+
+        <div id="insightsError" class="card error-card" style="display:none;">
+            <strong>Could not load insights.</strong>
+            <p>Make sure the model has been trained: <code>python train.py</code>.</p>
+        </div>
+
+        <!-- Metric Cards (magazine-style: value on top, label below) -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="accuracyValue">&mdash;</div>
+                <div class="metric-label">Accuracy</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="precisionValue">&mdash;</div>
+                <div class="metric-label">Precision</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="recallValue">&mdash;</div>
+                <div class="metric-label">Recall</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="f1Value">&mdash;</div>
+                <div class="metric-label">F1 Score</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="rocAucValue">&mdash;</div>
+                <div class="metric-label">ROC-AUC</div>
+            </div>
+        </div>
+
+        <div class="performance-note">
+            <p id="performanceText" class="is-loading">Loading performance analysis...</p>
+        </div>
+
+        <div class="card chart-container">
+            <h3>Top 10 Important Features</h3>
+            <canvas id="featureChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h3>Confusion Matrix</h3>
+            <div class="confusion-matrix">
+                <div class="cm-row">
+                    <div class="cm-cell">
+                        <div class="cm-label">True Negatives</div>
+                        <div class="cm-value" id="tnValue">&mdash;</div>
+                    </div>
+                    <div class="cm-cell">
+                        <div class="cm-label">False Positives</div>
+                        <div class="cm-value" id="fpValue">&mdash;</div>
+                    </div>
+                </div>
+                <div class="cm-row">
+                    <div class="cm-cell">
+                        <div class="cm-label">False Negatives</div>
+                        <div class="cm-value" id="fnValue">&mdash;</div>
+                    </div>
+                    <div class="cm-cell">
+                        <div class="cm-label">True Positives</div>
+                        <div class="cm-value" id="tpValue">&mdash;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="perClassCard">
+            <h3>Per-Class Metrics</h3>
+            <div class="table-wrapper">
+                <table class="predictions-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1</th>
+                            <th>Support</th>
+                        </tr>
+                    </thead>
+                    <tbody id="perClassBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Cross-Validation</h3>
+            <div class="params-grid" id="cvBlock"></div>
+        </div>
+
+        <div class="card">
+            <h3>Candidate Models</h3>
+            <p>The starred model is the one selected and saved.</p>
+            <div class="params-grid" id="candidateBlock"></div>
+        </div>
+
+        <div class="card">
+            <h3>Model Parameters</h3>
+            <div class="params-grid">
+                <div class="param-item">
+                    <div class="param-key">Algorithm</div>
+                    <div class="param-value" id="paramAlgorithm">&mdash;</div>
+                </div>
+                <div class="param-item">
+                    <div class="param-key">Trees / Voting</div>
+                    <div class="param-value" id="paramTrees">&mdash;</div>
+                </div>
+                <div class="param-item">
+                    <div class="param-key">Class Weight</div>
+                    <div class="param-value" id="paramClassWeight">&mdash;</div>
+                </div>
+                <div class="param-item">
+                    <div class="param-key">Decision Threshold</div>
+                    <div class="param-value" id="paramThreshold">&mdash;</div>
+                </div>
+                <div class="param-item">
+                    <div class="param-key">Max Depth</div>
+                    <div class="param-value" id="paramMaxDepth">&mdash;</div>
+                </div>
+                <div class="param-item">
+                    <div class="param-key">Random State</div>
+                    <div class="param-value" id="paramRandomState">&mdash;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endblock %}
