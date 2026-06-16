@@ -31,6 +31,7 @@ async function loadHistory() {
                 <td><strong>${r.attacks}</strong></td>
                 <td>${r.attack_rate.toFixed(2)}%</td>
                 <td>${r.avg_confidence.toFixed(1)}%</td>
+                <td><button class="btn btn-secondary btn-sm" onclick="viewRun(${r.id})" style="padding: 2px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border);">View</button></td>
             `;
             tbody.appendChild(tr);
         });
@@ -118,4 +119,8 @@ function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     }[c]));
+}
+
+function viewRun(id) {
+    window.location.href = `/predict?run_id=${id}`;
 }

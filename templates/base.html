@@ -20,7 +20,7 @@
                     <rect x="1" y="1" width="18" height="18" rx="2" stroke="var(--accent)" stroke-width="1.5"/>
                     <path d="M6 10L9 13L14 7" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span class="nav-wordmark">NXSEC</span>
+                <span class="nav-wordmark">MODEL</span>
             </a>
             <ul class="nav-links">
                 <li><a href="/" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a></li>
@@ -40,7 +40,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-brand">NXSEC</div>
+        <div class="footer-brand">MODEL</div>
         <div class="footer-links">
             <a href="/">Home</a>
             <a href="/predict">Predict</a>
@@ -54,7 +54,37 @@
     <!-- Toast container -->
     <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
 
+    <!-- AI Security Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <button class="chatbot-trigger" id="chatbotTrigger" aria-label="Open AI Security Chatbot">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px;">
+                <path d="M12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19L3 21L5 20.3586C6.80378 21.0903 9.27453 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="9" cy="12" r="1.5" fill="currentColor"/>
+                <circle cx="15" cy="12" r="1.5" fill="currentColor"/>
+                <path d="M8 16C9.5 17.5 14.5 17.5 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="chatbot-trigger-text">Assistant</span>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">🤖</div>
+                <div class="chatbot-header-info">
+                    <span class="chatbot-title">Assistant</span>
+                </div>
+                <button class="chatbot-close-btn" id="chatbotCloseBtn" aria-label="Close Chatbot" style="flex-shrink: 0; background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 4px; transition: color 0.2s;">✕</button>
+            </div>
+
+            <div class="chatbot-messages" id="chatbotMessages"></div>
+            <div class="chatbot-chips" id="chatbotChips"></div>
+            <div class="chatbot-input-container">
+                <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Ask about threats, mitigations or model info...">
+                <button class="chatbot-send-btn" id="chatbotSendBtn">Send</button>
+            </div>
+        </div>
+    </div>
+
     <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

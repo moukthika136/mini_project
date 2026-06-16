@@ -8,7 +8,7 @@
         <div class="section-header">
             <div class="section-counter">Analysis</div>
             <h2 class="section-title">Traffic Analysis</h2>
-            <div class="section-code">NXSEC-24RF // PREDICT</div>
+            <div class="section-code">MODEL // PREDICT</div>
         </div>
 
         <!-- Upload Zone (single clean zone, no nested card) -->
@@ -88,6 +88,12 @@
 
             <!-- Alert Box -->
             <div id="alertBox" class="alert-box" style="margin-top: 24px;"></div>
+
+            <!-- Suggestions Box -->
+            <div id="suggestionsBox" class="card suggestions-card" style="display: none; margin-top: 24px;">
+                <h3><span class="suggestion-icon">🛡️</span> Security Recommendations & Actions</h3>
+                <div id="suggestionsList" class="suggestions-list"></div>
+            </div>
 
             <!-- Prediction Table -->
             <div class="card table-card">

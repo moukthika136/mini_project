@@ -272,6 +272,7 @@ def api_predict():
             'avg_confidence': round(avg_conf, 2),
             'category_counts': category_counts,
             'severity_counts': severity_counts,
+            'predictions': predictions,
         }
 
         try:
@@ -299,6 +300,14 @@ def api_history():
     limit = request.args.get('limit', default=50, type=int)
     limit = max(1, min(limit, 200))
     return jsonify({'runs': db.recent_predictions(limit=limit)})
+
+
+@app.route('/api/history/<int:run_id>')
+def api_history_detail(run_id):
+    run = db.get_prediction(run_id)
+    if not run:
+        return jsonify({'error': 'Run not found'}), 404
+    return jsonify(run)
 
 
 # ---------------------------------------------------------------------------

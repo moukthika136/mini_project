@@ -36,6 +36,11 @@ def init_db() -> None:
                 severity_counts TEXT NOT NULL
             )
         """)
+        # Dynamically add predictions_data column for storing row-by-row prediction details
+        try:
+            conn.execute("ALTER TABLE predictions ADD COLUMN predictions_data TEXT")
+        except sqlite3.OperationalError:
+            pass  # Already exists
         conn.commit()
 
 
@@ -47,8 +52,8 @@ def save_prediction(summary: dict, filename: Optional[str] = None) -> Optional[i
                 """
                 INSERT INTO predictions
                   (timestamp, filename, total, attacks, normal, attack_rate,
-                   avg_confidence, category_counts, severity_counts)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   avg_confidence, category_counts, severity_counts, predictions_data)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     datetime.utcnow().isoformat(timespec='seconds') + 'Z',
@@ -60,6 +65,7 @@ def save_prediction(summary: dict, filename: Optional[str] = None) -> Optional[i
                     float(summary.get('avg_confidence', 0.0)),
                     json.dumps(summary.get('category_counts', {})),
                     json.dumps(summary.get('severity_counts', {})),
+                    json.dumps(summary.get('predictions', [])),
                 ),
             )
             conn.commit()
@@ -78,6 +84,12 @@ def recent_predictions(limit: int = 50) -> list:
             ).fetchall()
         result = []
         for r in rows:
+            preds = []
+            if 'predictions_data' in r.keys() and r['predictions_data']:
+                try:
+                    preds = json.loads(r['predictions_data'])
+                except Exception:
+                    preds = []
             result.append({
                 'id': r['id'],
                 'timestamp': r['timestamp'],
@@ -89,8 +101,39 @@ def recent_predictions(limit: int = 50) -> list:
                 'avg_confidence': r['avg_confidence'],
                 'category_counts': json.loads(r['category_counts'] or '{}'),
                 'severity_counts': json.loads(r['severity_counts'] or '{}'),
+                'predictions': preds,
             })
         return result
     except Exception as e:
         print(f"[db] recent_predictions failed: {e}")
         return []
+
+
+def get_prediction(run_id: int) -> Optional[dict]:
+    try:
+        with _connect() as conn:
+            r = conn.execute("SELECT * FROM predictions WHERE id = ?", (run_id,)).fetchone()
+            if not r:
+                return None
+            preds = []
+            if 'predictions_data' in r.keys() and r['predictions_data']:
+                try:
+                    preds = json.loads(r['predictions_data'])
+                except Exception:
+                    preds = []
+            return {
+                'id': r['id'],
+                'timestamp': r['timestamp'],
+                'filename': r['filename'],
+                'total': r['total'],
+                'attacks': r['attacks'],
+                'normal': r['normal'],
+                'attack_rate': r['attack_rate'],
+                'avg_confidence': r['avg_confidence'],
+                'category_counts': json.loads(r['category_counts'] or '{}'),
+                'severity_counts': json.loads(r['severity_counts'] or '{}'),
+                'predictions': preds,
+            }
+    except Exception as e:
+        print(f"[db] get_prediction failed: {e}")
+        return None
