@@ -1,5 +1,5 @@
 AI-BASED INTRUSION DETECTION SYSTEM
-Training Report - NSL-KDD (2026-05-25T11:13:32)
+Training Report - NSL-KDD (2026-06-18T22:29:29)
 ================================================================================
 Selected model:  extra_trees
 
@@ -13,10 +13,10 @@ BINARY METRICS (attack vs normal, recall-priority threshold)
   confusion matrix = tn=7521  fp=2190  fn=420  tp=12413
 
 CANDIDATE F1-macro (test set):
-  random_forest        0.4865
+  random_forest        0.5191
   extra_trees          0.5889
-  gradient_boosting    0.5225
-  ensemble             0.5156
+  gradient_boosting    0.4925
+  ensemble             0.5140
 
 PER-CLASS METRICS (test set, multi-class):
   Normal    precision=96.20%  recall=76.05%  f1=84.95%  support=7458
@@ -26,10 +26,10 @@ PER-CLASS METRICS (test set, multi-class):
   U2R       precision=38.36%  recall=14.00%  f1=20.51%  support=200
 
 CROSS-VALIDATION (5-fold stratified, training set, RF probe):
-  accuracy           mean=0.9987  std=0.0001
-  precision_macro    mean=0.9738  std=0.0320
-  recall_macro       mean=0.8933  std=0.0355
-  f1_macro           mean=0.9188  std=0.0296
+  accuracy           mean=0.9989  std=0.0002
+  precision_macro    mean=0.9606  std=0.0321
+  recall_macro       mean=0.9317  std=0.0285
+  f1_macro           mean=0.9419  std=0.0229
 
 TOP FEATURES:
   dst_host_srv_count             0.114533

@@ -154,7 +154,7 @@ candidates = {
         class_weight='balanced', n_jobs=-1, random_state=42,
     ),
     'gradient_boosting': GradientBoostingClassifier(
-        n_estimators=80, max_depth=5, learning_rate=0.1, random_state=42,
+        n_estimators=50, max_depth=4, learning_rate=0.2, random_state=42,
     ),
 }
 
@@ -177,8 +177,8 @@ ensemble = VotingClassifier(
         ('gb', trained['gradient_boosting']),
     ],
     voting='soft',
-    n_jobs=-1,
 )
+# Fit ensemble (estimators already trained, fit just sets up voting)
 ensemble.fit(X_train_scaled, y_train_multi)
 pred_ens = ensemble.predict(X_test_scaled)
 ens_f1 = float(f1_score(y_test_multi, pred_ens, average='macro', zero_division=0))
@@ -268,7 +268,7 @@ if hasattr(model, 'feature_importances_'):
 else:
     # VotingClassifier: average importances of tree-based members
     importances = np.mean(
-        [est.feature_importances_ for _, est in model.estimators if hasattr(est, 'feature_importances_')],
+        [est.feature_importances_ for _, est in model.estimators_ if hasattr(est, 'feature_importances_')],
         axis=0,
     )
 

@@ -96,27 +96,27 @@
   },
   "model_name": "extra_trees",
   "candidate_scores": {
-    "random_forest": 0.4865,
+    "random_forest": 0.5191,
     "extra_trees": 0.5889,
-    "gradient_boosting": 0.5225,
-    "ensemble": 0.5156
+    "gradient_boosting": 0.4925,
+    "ensemble": 0.514
   },
   "cv": {
     "accuracy": {
-      "mean": 0.9987,
-      "std": 0.0001
+      "mean": 0.9989,
+      "std": 0.0002
     },
     "precision_macro": {
-      "mean": 0.9738,
-      "std": 0.032
+      "mean": 0.9606,
+      "std": 0.0321
     },
     "recall_macro": {
-      "mean": 0.8933,
-      "std": 0.0355
+      "mean": 0.9317,
+      "std": 0.0285
     },
     "f1_macro": {
-      "mean": 0.9188,
-      "std": 0.0296
+      "mean": 0.9419,
+      "std": 0.0229
     }
   },
   "classes": [

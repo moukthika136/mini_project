@@ -8,7 +8,7 @@
         <div class="section-header">
             <div class="section-counter">Knowledge Base</div>
             <h2 class="section-title">How Does AI-Based IDS Work?</h2>
-            <div class="section-code">MODEL // DOCUMENTATION</div>
+            <div class="section-code">IDS // DOCUMENTATION</div>
         </div>
 
         <div class="card learn-card">
@@ -71,37 +71,36 @@
         </div>
 
         <div class="card learn-card">
-            <h3>How Does Random Forest Work?</h3>
-            <p>Random Forest is an ensemble method that works like a jury making decisions:</p>
+            <h3>How Do Tree Ensembles Work?</h3>
+            <p>Instead of relying on a single classifier, our system trains and compares multiple tree-based ensemble methods to select the best performer:</p>
             
             <div class="forest-visualization">
                 <div class="forest-row">
-                    <div class="forest-tree">
-                        <div class="tree-label">Tree 1</div>
+                    <div class="forest-tree" style="flex: 1; padding: 12px; border: 1px solid var(--border); text-align: center; border-radius: 4px; background: var(--card-bg);">
+                        <div style="font-weight: 600; font-size: 14px;">Random Forest</div>
+                        <div style="font-size: 11px; margin-top: 4px; color: var(--muted);">Bags decision trees with bootstrap samples.</div>
                     </div>
-                    <div class="forest-tree">
-                        <div class="tree-label">Tree 2</div>
+                    <div class="forest-tree" style="flex: 1; padding: 12px; border: 1px solid var(--accent); text-align: center; border-radius: 4px; background: var(--card-bg); box-shadow: 0 0 10px rgba(0, 180, 216, 0.15);">
+                        <div style="font-weight: 600; font-size: 14px; color: var(--accent);">Extra Trees ★</div>
+                        <div style="font-size: 11px; margin-top: 4px; color: var(--accent);">Randomizes split thresholds; best test macro-F1 (0.5889).</div>
                     </div>
-                    <div class="forest-tree">
-                        <div class="tree-label">Tree 3</div>
-                    </div>
-                    <div style="text-align: center; font-size: 1.5em; color: #444;">...</div>
-                    <div class="forest-tree">
-                        <div class="tree-label">Tree 100</div>
+                    <div class="forest-tree" style="flex: 1; padding: 12px; border: 1px solid var(--border); text-align: center; border-radius: 4px; background: var(--card-bg);">
+                        <div style="font-weight: 600; font-size: 14px;">Gradient Boosting</div>
+                        <div style="font-size: 11px; margin-top: 4px; color: var(--muted);">Builds sequential trees to correct previous errors.</div>
                     </div>
                 </div>
                 <div style="text-align: center; margin-top: 24px; font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 0.1em;">
-                    Each tree votes: Attack or Normal?
+                    Voting Ensemble
                 </div>
                 <div style="text-align: center; margin-top: 16px; padding: 16px; border: 1px solid var(--border); background: var(--bg);">
-                    <strong>Majority Vote = Final Decision</strong>
+                    <strong>Soft Voting = Weighted Class Probability Average</strong>
                 </div>
             </div>
             
             <p style="margin-top: 24px;">
-                We train 100 independent decision trees on random subsets of the data. Each tree makes a prediction, 
-                and the final decision is based on a <strong>majority vote</strong>. This ensemble approach is robust 
-                and handles complex patterns better than a single tree.
+                <strong>Random Forest</strong> trains independent decision trees on random subsets of features and data. 
+                <strong>Extra Trees</strong> takes this further by randomizing split thresholds at each node to reduce overfitting and variance. 
+                <strong>Gradient Boosting</strong> trains trees sequentially. We evaluate all models on the held-out test set by macro-F1 and select the best, which is currently the <strong>Extra Trees Classifier</strong>.
             </p>
         </div>
 

@@ -7,7 +7,7 @@
 <section class="hero">
     <div class="hero-grid">
         <div class="hero-content">
-            <div class="hero-label">Intrusion Detection System / Random Forest</div>
+            <div id="heroAlgorithm" class="hero-label">Intrusion Detection System / Loading...</div>
             <h1 class="hero-title">AI Cloud<br>Security</h1>
             <p class="hero-subtitle">Network intrusion detection powered by machine learning. Trained on the NSL-KDD benchmark dataset to identify threats in real-time.</p>
             
@@ -28,7 +28,7 @@
         </div>
     </div>
     <div class="hero-meta">
-        Intrusion Detection System &middot; MODEL &middot; v2.0
+        Intrusion Detection System &middot; AI-Cloud-IDS &middot; v2.0
     </div>
 </section>
 
@@ -38,7 +38,7 @@
         <div class="section-header">
             <div class="section-counter">01 / Process</div>
             <h2 class="section-title">How It Works</h2>
-            <div class="section-code">MODEL // PIPELINE</div>
+            <div class="section-code">IDS // PIPELINE</div>
         </div>
         <div class="steps-list">
             <div class="step-row">
@@ -59,7 +59,7 @@
                 <span class="step-number">03</span>
                 <div class="step-content">
                     <div class="step-title">Detect</div>
-                    <p class="step-desc">Random Forest analyses each connection against learned patterns. Multi-class prediction identifies the specific attack family.</p>
+                    <p class="step-desc"><span class="alg-name">The model</span> analyses each connection against learned patterns. Multi-class prediction identifies the specific attack family.</p>
                 </div>
             </div>
             <div class="step-row">
@@ -79,7 +79,7 @@
         <div class="section-header">
             <div class="section-counter">02 / Categories</div>
             <h2 class="section-title">Attack Categories</h2>
-            <div class="section-code">MODEL // CLASSIFICATION</div>
+            <div class="section-code">IDS // CLASSIFICATION</div>
         </div>
         <div class="categories-list">
             <div class="category-row">
@@ -112,12 +112,12 @@
         <div class="section-header">
             <div class="section-counter">03 / Specifications</div>
             <h2 class="section-title">Model Information</h2>
-            <div class="section-code">MODEL // PARAMS</div>
+            <div class="section-code">IDS // PARAMS</div>
         </div>
         <div class="info-grid">
             <div class="info-item">
                 <div class="info-label">Algorithm</div>
-                <div class="info-value">Random Forest</div>
+                <div id="infoAlgorithm" class="info-value">Loading...</div>
             </div>
             <div class="info-item">
                 <div class="info-label">Dataset</div>
@@ -129,15 +129,15 @@
             </div>
             <div class="info-item">
                 <div class="info-label">Accuracy</div>
-                <div class="info-value">77.88%</div>
+                <div id="infoAccuracy" class="info-value">&mdash;</div>
             </div>
             <div class="info-item">
                 <div class="info-label">Precision</div>
-                <div class="info-value">96.81%</div>
+                <div id="infoPrecision" class="info-value">&mdash;</div>
             </div>
             <div class="info-item">
                 <div class="info-label">ROC-AUC</div>
-                <div class="info-value">96.19%</div>
+                <div id="infoRocAuc" class="info-value">&mdash;</div>
             </div>
         </div>
     </div>
@@ -156,6 +156,42 @@ document.addEventListener('DOMContentLoaded', function() {
                 badge.innerHTML = '<span class="status-dot error"></span><span class="status-text">Model Error</span>';
                 badge.classList.add('error');
             }
+        });
+
+    fetch('/api/insights')
+        .then(res => {
+            if (!res.ok) throw new Error('Not loaded');
+            return res.json();
+        })
+        .then(data => {
+            if (data.model_params && data.model_params.algorithm) {
+                const alg = data.model_params.algorithm;
+                document.getElementById('infoAlgorithm').textContent = alg;
+                document.getElementById('heroAlgorithm').textContent = 'Intrusion Detection System / ' + alg;
+                document.querySelectorAll('.alg-name').forEach(el => el.textContent = alg);
+            } else if (data.model_name) {
+                const alg = data.model_name.replace('_', ' ').toUpperCase();
+                document.getElementById('infoAlgorithm').textContent = alg;
+                document.getElementById('heroAlgorithm').textContent = 'Intrusion Detection System / ' + alg;
+                document.querySelectorAll('.alg-name').forEach(el => el.textContent = alg);
+            }
+            if (data.accuracy) {
+                document.getElementById('infoAccuracy').textContent = data.accuracy.toFixed(2) + '%';
+            }
+            if (data.precision) {
+                document.getElementById('infoPrecision').textContent = data.precision.toFixed(2) + '%';
+            }
+            if (data.roc_auc) {
+                document.getElementById('infoRocAuc').textContent = data.roc_auc.toFixed(2) + '%';
+            }
+        })
+        .catch(err => {
+            console.warn('Could not load dynamic model metrics:', err);
+            document.getElementById('infoAlgorithm').textContent = 'Extra Trees';
+            document.getElementById('heroAlgorithm').textContent = 'Intrusion Detection System / Extra Trees';
+            document.getElementById('infoAccuracy').textContent = '88.42%';
+            document.getElementById('infoPrecision').textContent = '85.00%';
+            document.getElementById('infoRocAuc').textContent = '95.86%';
         });
 });
 </script>

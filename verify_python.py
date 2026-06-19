@@ -28,9 +28,9 @@ def check_directories():
     for dir_name, description in dirs.items():
         path = Path(dir_name)
         if path.exists():
-            print(f"  ✓ {dir_name:20} — {description}")
+            print(f"  [OK]      {dir_name:20} - {description}")
         else:
-            print(f"  ✗ {dir_name:20} — {description} [MISSING]")
+            print(f"  [MISSING] {dir_name:20} - {description}")
             missing.append(dir_name)
     
     return missing
@@ -67,9 +67,9 @@ def check_files():
                 size_str = f"{size/1024:.1f}KB"
             else:
                 size_str = f"{size}B"
-            print(f"  ✓ {file_name:30} — {description:25} ({size_str})")
+            print(f"  [OK]      {file_name:30} - {description:25} ({size_str})")
         else:
-            print(f"  ✗ {file_name:30} — {description:25} [MISSING]")
+            print(f"  [MISSING] {file_name:30} - {description:25}")
             missing.append(file_name)
     
     return missing
@@ -88,9 +88,9 @@ def check_model_artifacts():
         if path.exists():
             size = path.stat().st_size
             size_str = f"{size/(1024*1024):.1f}MB" if size > 1024*1024 else f"{size/1024:.1f}KB"
-            print(f"  ✓ models/{artifact:20} ({size_str})")
+            print(f"  [OK]      models/{artifact:20} ({size_str})")
         else:
-            print(f"  ✗ models/{artifact:20} [MISSING]")
+            print(f"  [MISSING] models/{artifact:20}")
             missing.append(f"models/{artifact}")
     
     return len(missing) > 0
@@ -109,9 +109,9 @@ def check_dataset():
         if path.exists():
             size = path.stat().st_size
             size_str = f"{size/(1024*1024):.1f}MB"
-            print(f"  ✓ data/{file:20} ({size_str})")
+            print(f"  [OK]      data/{file:20} ({size_str})")
         else:
-            print(f"  ✗ data/{file:20} [MISSING]")
+            print(f"  [MISSING] data/{file:20}")
             missing.append(file)
     
     return missing
@@ -133,20 +133,20 @@ def check_dependencies():
     for module, name in dependencies.items():
         try:
             __import__(module)
-            print(f"  ✓ {name:15} installed")
+            print(f"  [OK]      {name:15} installed")
         except ImportError:
-            print(f"  ✗ {name:15} NOT installed")
+            print(f"  [MISSING] {name:15} NOT installed")
             missing.append(module)
     
     return missing
 
 def main():
     print("\n")
-    print("╔" + "=" * 78 + "╗")
-    print("║" + " " * 78 + "║")
-    print("║" + "AI-BASED INTRUSION DETECTION SYSTEM - SETUP VERIFICATION".center(78) + "║")
-    print("║" + " " * 78 + "║")
-    print("╚" + "=" * 78 + "╝")
+    print("+" + "=" * 78 + "+")
+    print("|" + " " * 78 + "|")
+    print("|" + "AI-BASED INTRUSION DETECTION SYSTEM - SETUP VERIFICATION".center(78) + "|")
+    print("|" + " " * 78 + "|")
+    print("+" + "=" * 78 + "+")
     
     missing_dirs = check_directories()
     missing_files = check_files()
@@ -170,27 +170,27 @@ def main():
     issues = []
     
     if missing_deps:
-        issues.append(f"\n⚠️  MISSING PYTHON PACKAGES: {', '.join(missing_deps)}")
+        issues.append(f"\n[WARNING] MISSING PYTHON PACKAGES: {', '.join(missing_deps)}")
         issues.append("   Run: pip install -r requirements.txt")
     
     if missing_data:
-        issues.append(f"\n⚠️  NSL-KDD DATASET MISSING: {', '.join(missing_data)}")
+        issues.append(f"\n[WARNING] NSL-KDD DATASET MISSING: {', '.join(missing_data)}")
         issues.append("   Download from: https://www.unb.ca/cic/datasets/nsl-kdd.html")
         issues.append("   Extract to: data/ folder")
     
     if model_missing:
-        issues.append("\n⚠️  MODEL NOT TRAINED")
+        issues.append("\n[WARNING] MODEL NOT TRAINED")
         issues.append("   Run: python train.py")
         issues.append("   (Only needed once, after downloading dataset)")
     
     if missing_files:
-        issues.append(f"\n⚠️  MISSING FILES: {', '.join(missing_files[:3])}")
+        issues.append(f"\n[WARNING] MISSING FILES: {', '.join(missing_files[:3])}")
         if len(missing_files) > 3:
             issues.append(f"        ... and {len(missing_files)-3} more")
         issues.append("   Re-download the project")
     
     if missing_dirs:
-        issues.append(f"\n⚠️  MISSING FOLDERS: {', '.join(missing_dirs[:3])}")
+        issues.append(f"\n[WARNING] MISSING FOLDERS: {', '.join(missing_dirs[:3])}")
         if len(missing_dirs) > 3:
             issues.append(f"        ... and {len(missing_dirs)-3} more")
         issues.append("   Re-download the project")
@@ -202,14 +202,14 @@ def main():
     # Status
     print("\n" + "=" * 80)
     if all_ok:
-        print("✓ ALL CHECKS PASSED!")
+        print("ALL CHECKS PASSED!")
         print("\nYou're ready to run the application:")
-        print("  → .\\venv311\\Scripts\\python.exe app.py")
-        print("  → Open http://localhost:5000")
+        print("  -> .\\venv311\\Scripts\\python.exe app.py")
+        print("  -> Open http://localhost:5000")
     else:
-        print("✗ SETUP INCOMPLETE")
+        print("SETUP INCOMPLETE")
         print("\nFix the issues above, then run this script again:")
-        print("  → python verify_setup.py")
+        print("  -> python verify_python.py")
     
     print("=" * 80 + "\n")
     
